@@ -19,9 +19,10 @@ use App\Http\Controllers\ScoreController;
 #});
 #
 */
-Route::get('/scores', [ScoreController::class, 'index']);
+Route::get('/', [ScoreController::class, 'index'])->name('scores.index');
+Route::get('/scores', [ScoreController::class, 'index'])->name('scores.index');
 
 // RESTful 路由
-Route::post('/students', [ScoreController::class, 'store']);
-Route::put('/students/{id}', [ScoreController::class, 'update']);
-Route::delete('/students/{id}', [ScoreController::class, 'destroy']);
+Route::post('/students', [ScoreController::class, 'store'])->name('students.store');
+Route::put('/students/{id}', [ScoreController::class, 'update'])->name('students.update');
+Route::delete('/students/{id}', [ScoreController::class, 'destroy'])->name('students.destroy');

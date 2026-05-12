@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>学生成绩</title>
     <style>
         body {
@@ -250,7 +251,7 @@
 
         <div class="header-controls">
             <div class="search-box">
-                <form action="{{ url('/scores') }}" method="GET">
+                <form action="{{ route('scores.index') }}" method="GET">
                     <input type="text" name="keyword" placeholder="输入姓名搜索..."
                            value="{{ $keyword ?? '' }}">
                 </form>
@@ -272,12 +273,12 @@
                         <td>{{ $score->name }}</td>
                         <td class="score">{{ $score->score }}</td>
                         <td>
-                            <form action="/students/{{ $score->id }}" method="POST" style="display: inline;">
+                            <form action="{{ route('students.update', $score->id) }}" method="POST" style="display: inline;">
                                 @csrf
                                 <input type="hidden" name="_method" value="PUT">
                                 <button type="submit" class="btn btn-edit" data-name="{{ $score->name }}" data-score="{{ $score->score }}">编辑</button>
                             </form>
-                            <form action="/students/{{ $score->id }}" method="POST" style="display: inline;">
+                            <form action="{{ route('students.destroy', $score->id) }}" method="POST" style="display: inline;">
                                 @csrf
                                 <input type="hidden" name="_method" value="DELETE">
                                 <button type="submit" class="btn btn-delete" onclick="return confirm('确定要删除当前条目数据么？')">删除</button>
@@ -366,7 +367,7 @@
                 modalTitle.textContent = '添加学生';
                 nameInput.removeAttribute('readonly');
                 nameInput.focus();
-                form.action = '/students';
+                form.action = '{{ route('students.store') }}';
                 form.method = 'POST';
             } else if (mode === 'edit') {
                 modalTitle.textContent = '编辑学生';
@@ -375,7 +376,7 @@
                 scoreInput.value = score;
 
                 // 设置表单action和方法
-                form.action = `/students/${studentId}`;
+                form.action = `{{ route('students.update') }}/${studentId}`;
                 form.method = 'POST';
 
                 // 添加 _method hidden input
@@ -449,6 +450,12 @@
                 openModal('edit', studentId, name, score);
             });
         });
+
+        // CSRF token 处理
+        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        if (!token) {
+            console.error('CSRF token not found!');
+        }
     </script>
 </body>
 </html>
