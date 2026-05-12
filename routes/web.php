@@ -20,3 +20,8 @@ use App\Http\Controllers\ScoreController;
 #
 */
 Route::get('/scores', [ScoreController::class, 'index']);
+
+// RESTful 路由
+Route::post('/students', [ScoreController::class, 'store']);
+Route::put('/students/{id}', [ScoreController::class, 'update']);
+Route::delete('/students/{id}', [ScoreController::class, 'destroy']);
